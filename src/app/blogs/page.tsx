@@ -2,7 +2,7 @@
 
 import { blogs } from '@/contents/blogs'
 import Link from 'next/link'
-import { FaCalendarAlt, FaClock } from 'react-icons/fa'
+import {  FaClock } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 import { fadeInUp, staggerContainer, cardHoverSmall } from '@/utils/animations'
 
@@ -57,13 +57,7 @@ export default function Blogs() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                <motion.div 
-                  className="flex items-center gap-2"
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <FaCalendarAlt className="h-4 w-4" />
-                  <span>{new Date(blog.date).toLocaleDateString()}</span>
-                </motion.div>
+              
                 
                 <motion.div 
                   className="flex items-center gap-2"

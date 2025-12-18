@@ -3,22 +3,55 @@ import Link from 'next/link'
 import { SunIcon, MoonIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { useTheme } from '../context/ThemeContext'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { BiDownload } from 'react-icons/bi'
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const scrollToSection = (href: string) => {
+    const sectionId = href.replace('#', '');
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = menuItems.map(item => item.href.replace('#', ''));
+      const scrollPosition = window.scrollY + 100; // Offset for navbar height
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section) {
+          const sectionTop = section.offsetTop;
+          if (scrollPosition >= sectionTop) {
+            setActiveSection(sections[i]);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check initial position
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
   const menuItems = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/blogs', label: 'Blogs' },
-    { href: '/contact', label: 'Contact' },
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#contact', label: 'Contact' },
   ];
 
   return (
@@ -32,14 +65,21 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             {menuItems.map((item) => (
-              <Link 
+              <button
                 key={item.href}
-                href={item.href} 
-                className="hover:text-primary transition-colors"
+                onClick={() => scrollToSection(item.href)}
+                className={`hover:text-primary transition-colors ${
+                  activeSection === item.href.replace('#', '')
+                    ? 'text-primary border-b-2 border-primary'
+                    : ''
+                }`}
               >
                 {item.label}
-              </Link>
+              </button>
+
             ))}
+             
+{/*  */}
             <motion.button
               onClick={toggleTheme}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -52,8 +92,14 @@ export default function Navbar() {
                 <MoonIcon className="h-5 w-5" />
               )}
             </motion.button>
+             {/* resume button */}
+             <a href="/resume_qurban_ali.pdf" download="Qurban_Ali_Resume.pdf" className="inline-block">
+              <div className='bg-primary h-9 w-26 cursor-pointer rounded-lg flex items-center jsutify-center mr-8'>
+                <BiDownload className='flex m-auto items-center mr-[-5px] mb-[10px] text-white' size={20} />
+               <button className='flex m-auto cursor-pointer text-white font-semibold'>Resume</button>
+               </div>
+              </a>
           </div>
-
           {/* Mobile Menu Button */}
           <motion.button
             className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -87,13 +133,19 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <Link
-                      href={item.href}
-                      className="block py-2 hover:text-primary transition-colors"
-                      onClick={() => setIsMobileMenuOpen(false)}
+                    <button
+                      onClick={() => {
+                        scrollToSection(item.href);
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className={`block py-2 hover:text-primary transition-colors ${
+                        activeSection === item.href.replace('#', '')
+                          ? 'text-primary border-b-2 border-primary'
+                          : ''
+                      }`}
                     >
                       {item.label}
-                    </Link>
+                    </button>
                   </motion.div>
                 ))}
                 <motion.div

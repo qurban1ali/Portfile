@@ -50,7 +50,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="container max-w-7xl mx-auto py-12">
+    <div id="contact" className="container max-w-7xl mx-auto py-12">
       <motion.h1 className="text-4xl font-bold mb-8 text-center" {...fadeInUp}>
         Contact Me
       </motion.h1>

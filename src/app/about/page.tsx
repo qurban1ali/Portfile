@@ -13,7 +13,7 @@ import {
 
 export default function About() {
   return (
-    <div className="container max-w-7xl mx-auto py-12">
+    <div id="about" className="container max-w-7xl mx-auto py-8">
       <motion.h1 
         className="text-4xl font-bold mb-8 text-center"
         {...fadeInDown}
@@ -34,7 +34,7 @@ export default function About() {
       </motion.section>
 
       {/* Skills Section */}
-      <motion.section 
+      {/* <motion.section 
         className="mb-16"
         {...fadeIn}
         transition={{ delay: 0.2 }}
@@ -96,12 +96,12 @@ export default function About() {
             </ul>
           </motion.div>
         </motion.div>
-      </motion.section>
+      </motion.section> */}
 
     
 
       {/* Education Section */}
-      <motion.section
+      {/* <motion.section
         {...fadeIn}
         transition={{ delay: 0.6 }}
       >
@@ -129,7 +129,7 @@ export default function About() {
             </p>
           </motion.div>
         </motion.div>
-      </motion.section>
+      </motion.section> */}
     </div>
   )
 } 

@@ -8,7 +8,7 @@ import { fadeInUp, staggerContainer, cardHoverSmall } from '@/utils/animations'
 
 export default function Projects() {
   return (
-    <section className="py-20">
+    <section id="projects" className="py-20">
       <div className="container max-w-7xl mx-auto px-4">
         <motion.h2 
           className="text-3xl font-bold mb-12 text-center"
@@ -26,7 +26,7 @@ export default function Projects() {
           {projects.map((project) => (
             <motion.article
               key={project.title}
-              className="bg-white dark:bg-dark/50 rounded-lg shadow-md p-6"
+              className="bg-white dark:bg-dark/50 rounded-lg shadow-md p-6 relative"
               variants={fadeInUp}
               {...cardHoverSmall}
             >
@@ -72,7 +72,7 @@ export default function Projects() {
                 ))}
               </motion.div>
               <motion.div 
-                className="flex gap-4"
+                className="flex gap-40 absolute bottom-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
@@ -96,7 +96,7 @@ export default function Projects() {
                   whileHover={{ x: 5 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <FaExternalLinkAlt className="h-5 w-5" />
+                  <FaExternalLinkAlt className="h-4 w-4" />
                   <span>Live Demo</span>
                 </motion.a>
               </motion.div>

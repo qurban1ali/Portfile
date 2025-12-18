@@ -6,9 +6,8 @@ import SkillsCard from './SkillsCard'
 import { SkillsData } from '@/contents/skills'
 
 
-type Props = {}
 
-const Skills = (props: Props) => {
+const Skills = () => {
     const [active, setActive] = useState('frontend')
     return (
         <div className='px-6 md:px-16 pt-12' id='skills'>

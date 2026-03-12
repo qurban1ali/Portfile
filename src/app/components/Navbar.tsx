@@ -93,7 +93,7 @@ export default function Navbar() {
               )}
             </motion.button>
              {/* resume button */}
-             <a href="/resume_qurban_ali.pdf" download="Qurban_Ali_Resume.pdf" className="inline-block">
+             <a href="\Qurban_Ali_MERN_Resume.pdf" download="Qurban_Ali_Resume.pdf" className="inline-block">
               <div className='bg-primary h-9 w-26 cursor-pointer rounded-lg flex items-center jsutify-center mr-8'>
                 <BiDownload className='flex m-auto items-center mr-[-5px] mb-[10px] text-white' size={20} />
                <button className='flex m-auto cursor-pointer text-white font-semibold'>Resume</button>
